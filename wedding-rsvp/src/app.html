@@ -1,9 +1,3 @@
-@if (pendingSheetsRequests() > 0) {
-  <div class="exec-loader" role="status" aria-live="polite">
-    <img class="loader-image" src="assets/loader.gif" alt="" width="120" height="120">
-    <span>Please wait while we complete your request...</span>
-  </div>
-}
 <autumn-leaves />
 <header class="header">
   <a href="#home" class="brand-link" aria-label="Joshua and Judy Ann home"><wedding-logo /></a>
@@ -13,7 +7,6 @@
     <a href="#gallery" (click)="closeMenu()">Our Memories</a>
     <a href="#details" (click)="closeMenu()">Finer Details</a>
     <a href="#notes" (click)="closeMenu()">Gentle Reminders</a>
-    <a href="#rsvp" class="nav-rsvp" (click)="closeMenu()">RSVP</a>
     <a href="#entourage" (click)="closeMenu()">Entourage</a>
   </nav>
 </header>
@@ -52,19 +45,7 @@
     <article id="unplugged"><h3>Unplugged Ceremony</h3><p>We kindly ask that phones and cameras remain silenced and tucked away during the ceremony. Please be fully present with us; our photographer will capture every special moment for everyone to enjoy.</p></article>
     <article id="arrival"><h3>Arrival</h3><p>Please arrive by <strong>3:30 PM</strong> so you have time to settle in before our ceremony begins at <strong>4:00 PM</strong>.</p><p>Join us at 10 22 Lipa, Alaminos Rd., Lipa City, Batangas.</p></article>
     <article id="gifts"><h3>Gifts</h3><p>Your presence is our favorite present, and sharing this special day with you is more than enough. Should you wish to bless us with a gift, we would warmly appreciate a monetary gift in place of a physical one as we begin this new chapter together.</p></article>
-    <article class="faq" id="faqs"><h3>FAQs</h3><details [open]="true"><summary>Can I bring a plus-one?<span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="false" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Please follow the guest list provided on your invitation. We're keeping our celebration intimate and kindly ask that only the named guests attend.</p></details><details [open]="true"><summary>How do I RSVP?<span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="false" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Find your invitation in the RSVP section, choose your attendance, and select each named guest who will join us.</p></details></article>
-  </div>
-</section>
-<section class="rsvp-section" id="rsvp">
-  <div class="rsvp-wrap reveal">
-    <div class="rsvp-copy">
-      <p class="eyebrow">WE'VE SAVED YOU A SEAT</p>
-      <h2>Will you<br> join <em>us?</em></h2>
-      <p>It wouldn’t be the same without you.<br>Find your invitation and let us know if you can make it.</p>
-      <div class="rsvp-flower" aria-hidden="true"><img src="assets/autumn-leaf.png" alt="" width="105" height="105"></div>
-      <p class="small-note">A day to remember.<br>A memory to keep forever.</p>
-    </div>
-    <div class="form-card"><wedding-rsvp /></div>
+    <article class="faq" id="faqs"><h3>FAQs</h3><details [open]="true"><summary>Can I bring a plus-one?<span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="false" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Please follow the guest list provided on your invitation. We're keeping our celebration intimate and kindly ask that only the named guests attend.</p></details></article>
   </div>
 </section>
 <section class="section entourage reveal" id="entourage" aria-labelledby="entourage-heading">

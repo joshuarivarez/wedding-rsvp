@@ -4,15 +4,10 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { WeddingLogo } from './wedding-logo';
 import { AutumnLeaves } from './autumn-leaves';
 import { ElegantAmpersand } from './elegant-ampersand';
-import { RsvpComponent } from './rsvp/rsvp.component';
 import { GalleryComponent } from './gallery/gallery.component';
-import { MockRsvpGateway, RSVP_GATEWAY } from './rsvp/rsvp.gateway';
-import { SheetsRsvpGateway, pendingSheetsRequests } from './rsvp/sheets.gateway';
-import { SHEETS_WEB_APP_URL } from './rsvp/sheets.config';
 
-@Component({selector:'app-root',standalone:true,imports:[WeddingCountdown, WeddingLogo, AutumnLeaves, ElegantAmpersand, GalleryComponent, RsvpComponent],templateUrl:'./app.html',styleUrls:['./sticky-header.css', './section-layout.css'],styles: [':host { display: block; isolation: isolate; }']})
+@Component({selector:'app-root',standalone:true,imports:[WeddingCountdown, WeddingLogo, AutumnLeaves, ElegantAmpersand, GalleryComponent],templateUrl:'./app.html',styleUrls:['./sticky-header.css', './section-layout.css'],styles: [':host { display: block; isolation: isolate; }']})
 class App implements AfterViewInit, OnDestroy {
-  readonly pendingSheetsRequests = pendingSheetsRequests;
   menu = signal(false);
   musicPlaying = signal(false);
   musicCollapsed = signal(true);
@@ -47,7 +42,4 @@ class App implements AfterViewInit, OnDestroy {
     const url = URL.createObjectURL(new Blob([contents],{type:'text/calendar'})); const link = document.createElement('a'); link.href=url; link.download='joshua-and-judy-ann.ics'; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
 }
-bootstrapApplication(App, {
-  providers: [{ provide: RSVP_GATEWAY, useFactory: () => SHEETS_WEB_APP_URL
-    ? new SheetsRsvpGateway(SHEETS_WEB_APP_URL) : new MockRsvpGateway() }],
-}).catch(console.error);
+bootstrapApplication(App).catch(console.error);
